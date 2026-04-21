@@ -1,0 +1,76 @@
+{
+    "total_comments": 21790,
+    "unique_orders": 15173,
+    "negative_percentage": 61.4,
+    "sentiment_distribution": {
+        "سلبي": 13375,
+        "ايجابي": 4057,
+        "محايد": 4358
+    },
+    "top_categories": [
+        {"category": "رضا عام", "count": 4361},
+        {"category": "مشاكل خدمة العملاء", "count": 3168},
+        {"category": "مشاكل التوصيل", "count": 3102},
+        {"category": "مشاكل المنتج", "count": 2261},
+        {"category": "مشاكل التركيب", "count": 2212},
+        {"category": "رضا التوصيل", "count": 1528},
+        {"category": "رضا الموظفين", "count": 1270},
+        {"category": "سلوك الموظفين", "count": 1043}
+    ],
+    "top_sub_categories": [
+        {"sub_category": "تجربة مرضية", "count": 2642},
+        {"sub_category": "تأخير التوصيل", "count": 2504},
+        {"sub_category": "تركيب سيء", "count": 2165},
+        {"sub_category": "عدم الاستجابة", "count": 1515},
+        {"sub_category": "راحة العميل", "count": 1438},
+        {"sub_category": "سوء المعاملة", "count": 1290},
+        {"sub_category": "منتج غير مطابق", "count": 1236}
+    ],
+    "samples": [
+        {
+            "order_id": 1728914,
+            "original_comment": "خدمة سيئة جداااا",
+            "classification": "سلبي",
+            "sentiment": "سلبي",
+            "category": "مشاكل خدمة العملاء",
+            "sub_category": "تجربة سيئة",
+            "description": "العميل غير راضٍ عن جودة الخدمة المقدمة"
+        },
+        {
+            "order_id": 2139057,
+            "original_comment": "الاجهزه لم تصلني",
+            "classification": "سلبي",
+            "sentiment": "سلبي",
+            "category": "مشاكل التوصيل",
+            "sub_category": "تأخير التوصيل",
+            "description": "العميل يشتكي من عدم وصول الأجهزة"
+        },
+        {
+            "order_id": 2104237,
+            "original_comment": "العميل مستاء من عدم التعاون / امل",
+            "classification": "سلبي",
+            "sentiment": "سلبي",
+            "category": "مشاكل خدمة العملاء",
+            "sub_category": "سوء المعاملة",
+            "description": "العميل مستاء من عدم التعاون"
+        },
+        {
+            "order_id": 2176805,
+            "original_comment": "خدمه التوصيب سييئه",
+            "classification": "سلبي",
+            "sentiment": "سلبي",
+            "category": "مشاكل التركيب",
+            "sub_category": "تركيب سيء",
+            "description": "العميل يشتكي من سوء خدمة التوصيب"
+        },
+        {
+            "order_id": 3158732,
+            "original_comment": "افضل مكان أتعاملت معاه من ساعة ما جيت السعودية يارب الخدمة تفضل ممتازة كده دايما بالتوفيق ليكم",
+            "classification": "ايجابي",
+            "sentiment": "ايجابي",
+            "category": "رضا عام",
+            "sub_category": "تجربة مرضية",
+            "description": "العميل يشكر الشركة على اهتمامها وخدماتها الممتازة"
+        }
+    ]
+}

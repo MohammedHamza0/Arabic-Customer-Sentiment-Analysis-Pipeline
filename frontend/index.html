@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحليل آراء العملاء | Customer Sentiment Analytics</title>
+    <!-- Google Fonts: Tajawal for Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation (Simulated) -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h2>التحليل الذكي</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <span class="icon">📊</span> لوحة القيادة
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">📁</span> بيانات العملاء
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">⚙️</span> الإعدادات
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header glass-panel">
+                <div class="header-titles">
+                    <h1>تحليل المشاعر لآراء العملاء</h1>
+                    <p>نظرة شاملة على رضا العملاء وتصنيف المشاكل</p>
+                </div>
+                <div class="header-actions">
+                    <button id="uploadTrigger" class="btn btn-primary">
+                        <span class="icon">📤</span> رفع ملف CSV جديد
+                    </button>
+                    <input type="file" id="fileUpload" accept=".csv" style="display: none;">
+                </div>
+            </header>
+
+            <!-- Loading Overlay -->
+            <div id="loadingOverlay" class="loading-overlay hidden">
+                <div class="spinner"></div>
+                <p>جاري معالجة البيانات...</p>
+            </div>
+
+            <!-- KPIs -->
+            <section class="kpi-grid">
+                <div class="kpi-card glass-panel bounce-in" style="animation-delay: 0.1s;">
+                    <div class="kpi-icon total-icon">💬</div>
+                    <div class="kpi-info">
+                        <h3>إجمالي التعليقات</h3>
+                        <div class="kpi-value" id="kpiTotal">0</div>
+                    </div>
+                </div>
+                <div class="kpi-card glass-panel bounce-in" style="animation-delay: 0.2s;">
+                    <div class="kpi-icon orders-icon">🛒</div>
+                    <div class="kpi-info">
+                        <h3>الطلبات الفريدة</h3>
+                        <div class="kpi-value" id="kpiOrders">0</div>
+                    </div>
+                </div>
+                <div class="kpi-card glass-panel bounce-in" style="animation-delay: 0.3s;">
+                    <div class="kpi-icon negative-icon">⚠️</div>
+                    <div class="kpi-info">
+                        <h3>نسبة المشاكل (سلبي)</h3>
+                        <div class="kpi-value"><span id="kpiNegative">0</span>%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-grid">
+                <!-- Sentiment Donut -->
+                <div class="chart-card glass-panel fade-in" style="animation-delay: 0.4s;">
+                    <h3>توزيع المشاعر العام</h3>
+                    <div class="chart-wrapper donut-wrapper">
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Categories Bar -->
+                <div class="chart-card glass-panel fade-in span-2" style="animation-delay: 0.5s;">
+                    <h3>أهم التصنيفات الرئيسية للمشاكل</h3>
+                    <div class="chart-wrapper min-h-300">
+                        <canvas id="categoriesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Sub Categories -->
+                <div class="chart-card glass-panel fade-in span-3" style="animation-delay: 0.6s;">
+                    <h3>أهم التصنيفات الفرعية التفصيلية</h3>
+                    <div class="chart-wrapper min-h-300">
+                        <canvas id="subCategoriesChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Table -->
+            <section class="table-section glass-panel fade-in" style="animation-delay: 0.7s;">
+                <div class="table-header">
+                    <h3>أحدث آراء العملاء</h3>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="ابحث في التعليقات...">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="commentsTable">
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>التعليق الأصلي</th>
+                                <th>المشاعر</th>
+                                <th>التصنيف</th>
+                                <th>التصنيف الفرعي</th>
+                                <th>الوصف الآلي</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>رفع ملف بيانات جديد</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="upload-zone" id="dropZone">
+                <div class="upload-icon">📂</div>
+                <h3>اسحب وأفلت ملف CSV هنا</h3>
+                <p>أو <span class="highlight">انقر لاختيار ملف</span> من جهازك</p>
+                <p class="file-req">ملاحظة: يجب أن يحتوي الملف على الأعمدة (order_id, sentiment, category, الخ)</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
